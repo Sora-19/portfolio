@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F9F8F5;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --text: #1A1A18;
+    --muted: #888780;
+    --accent: #185FA5;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Noto Sans JP', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(249,248,245,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; max-width: 900px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    padding-top: 10rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: #E6F1FB;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  h1 em {
+    font-style: normal;
+    font-weight: 500;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 22px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.82; }
+  .btn-ghost {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+
+  /* DIVIDER */
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--border);
+    margin: 0 auto 5rem;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { font-size: 15px; color: var(--text); line-height: 1.9; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-skills { display: flex; flex-direction: column; gap: 1.25rem; }
+  .skill-item { display: flex; flex-direction: column; gap: 6px; }
+  .skill-header { display: flex; justify-content: space-between; font-size: 13px; font-family: var(--mono); }
+  .skill-name { color: var(--text); }
+  .skill-level { color: var(--muted); }
+  .skill-bar { height: 1px; background: var(--border); position: relative; }
+  .skill-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    background: var(--text);
+    transition: width 1s ease;
+  }
+
+  /* WORKS */
+  h2 {
+    font-size: 2rem; font-weight: 300; letter-spacing: -0.02em;
+    margin-bottom: 2.5rem; color: var(--text);
+  }
+  .works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .work-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    cursor: default;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .work-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .work-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .work-tags { display: flex; gap: 6px; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #F1EFE8;
+    color: #5F5E5A;
+    letter-spacing: 0.04em;
+  }
+  .work-title {
+    font-size: 16px; font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .work-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .work-img {
+    width: 100%; height: 120px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  #contact h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+  .contact-sub { color: var(--muted); margin-bottom: 2.5rem; font-size: 15px; }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { color: var(--text); border-color: rgba(0,0,0,0.25); background: #fff; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 900px; margin: 0 auto;
+  }
+  .footer-text { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid, .works-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.4rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">YK.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#works">works</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="tag">Software Engineer</span>
+  <h1>コードで<br><em>アイデアを</em><br>形にする。</h1>
+  <p class="hero-desc">Webアプリケーションのフロントエンドからバックエンドまで、シンプルで堅牢なプロダクトを設計・開発しています。</p>
+  <div class="hero-actions">
+    <a href="#works" class="btn-primary">実績を見る</a>
+    <a href="#contact" class="btn-ghost">連絡する →</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 — about</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>山田 健一（Kenichi Yamada）。東京を拠点に活動するソフトウェアエンジニアです。</p>
+      <p>SaaSプロダクトの設計・開発を中心に、パフォーマンスと可読性を重視したコードを書くことを信条としています。</p>
+      <p>新しい技術への好奇心を持ちながら、ユーザーにとって本当に価値あるものを作ることを常に意識しています。</p>
+    </div>
+    <div class="about-skills">
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">TypeScript / React</span><span class="skill-level">上級</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width: 92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Node.js / Go</span><span class="skill-level">中〜上級</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">AWS / GCP</span><span class="skill-level">中級</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">PostgreSQL / Redis</span><span class="skill-level">中級</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width: 72%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name">Docker / Kubernetes</span><span class="skill-level">初〜中級</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width: 58%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORKS -->
+<section id="works">
+  <p class="section-label">02 — works</p>
+  <div class="works-grid">
+    <div class="work-card">
+      <div class="work-img" style="background: #E6F1FB; color: #185FA5;">[ Project A ]</div>
+      <div class="work-meta">
+        <span class="work-year">2024</span>
+        <div class="work-tags"><span class="badge">React</span><span class="badge">Go</span></div>
+      </div>
+      <div class="work-title">タスク管理SaaS</div>
+      <div class="work-desc">チーム向けのタスク管理アプリ。リアルタイム同期とカンバンボードを実装。</div>
+    </div>
+    <div class="work-card">
+      <div class="work-img" style="background: #E1F5EE; color: #0F6E56;">[ Project B ]</div>
+      <div class="work-meta">
+        <span class="work-year">2024</span>
+        <div class="work-tags"><span class="badge">Next.js</span><span class="badge">AWS</span></div>
+      </div>
+      <div class="work-title">ECサイトリニューアル</div>
+      <div class="work-desc">大規模ECサイトのフロントエンドリアーキテクチャ。LCPを65%改善。</div>
+    </div>
+    <div class="work-card">
+      <div class="work-img" style="background: #FAEEDA; color: #854F0B;">[ Project C ]</div>
+      <div class="work-meta">
+        <span class="work-year">2023</span>
+        <div class="work-tags"><span class="badge">TypeScript</span><span class="badge">GraphQL</span></div>
+      </div>
+      <div class="work-title">データ分析ダッシュボード</div>
+      <div class="work-desc">マーケティングデータのビジュアライゼーションツール。D3.jsで実装。</div>
+    </div>
+    <div class="work-card">
+      <div class="work-img" style="background: #FBEAF0; color: #993556;">[ Project D ]</div>
+      <div class="work-meta">
+        <span class="work-year">2023</span>
+        <div class="work-tags"><span class="badge">React Native</span><span class="badge">Node.js</span></div>
+      </div>
+      <div class="work-title">ヘルスケアアプリ</div>
+      <div class="work-desc">日々の健康記録と分析を行うモバイルアプリ。iOS / Android対応。</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label" style="text-align:center;">03 — contact</p>
+  <h2>一緒に作りませんか</h2>
+  <p class="contact-sub">お仕事のご相談、ご質問などお気軽にどうぞ。</p>
+  <div class="contact-links">
+    <a href="mailto:hello@example.com" class="contact-link">email</a>
+    <a href="https://github.com" class="contact-link" target="_blank">github</a>
+    <a href="https://twitter.com" class="contact-link" target="_blank">twitter / X</a>
+    <a href="https://linkedin.com" class="contact-link" target="_blank">linkedin</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">© 2025 Kenichi Yamada</span>
+  <span class="footer-text">Yokohama, Japan</span>
+</footer>
+
+</body>
+</html>
